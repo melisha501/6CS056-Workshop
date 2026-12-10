@@ -110,6 +110,27 @@
             color: var(--primary);
         }
 
+        .nav-form {
+            margin: 0;
+        }
+
+        .nav-button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .nav-button:hover {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
         .page {
             flex: 1;
             width: 100%;
@@ -566,19 +587,12 @@
 <body>
     <header class="site-header">
         <div class="header-inner">
-            <a href="{{ route('students.index') }}" class="brand">
+            <a href="{{ url('/') }}" class="brand">
                 <span class="brand-mark">TI</span>
                 <span>Training Institute</span>
             </a>
 
-            <nav class="site-nav" aria-label="Main navigation">
-                <a href="{{ route('students.index') }}" @class(['active' => request()->routeIs('students.*')])>
-                    Students
-                </a>
-                <a href="{{ route('courses.index') }}" @class(['active' => request()->routeIs('courses.*')])>
-                    Courses
-                </a>
-            </nav>
+            <x-navbar />
         </div>
     </header>
 
