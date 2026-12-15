@@ -71,7 +71,7 @@ test('the course list shows an empty state when there are no courses', function 
     $this->actingAs($user)
         ->get(route('courses.index'))
         ->assertOk()
-        ->assertSee('No courses available yet');
+        ->assertSee('No courses found.');
 });
 
 test('the create course form loads with difficulty options', function () {

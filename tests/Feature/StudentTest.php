@@ -17,28 +17,45 @@ function studentData(array $overrides = []): array
     ], $overrides);
 }
 
-test('the student list shows all registered students', function () {
+test('the student list page loads with dynamic search and pagination controls', function () {
     $user = User::factory()->create();
-    $student = Student::create(studentData());
+    Student::create(studentData());
 
     $this->actingAs($user)
         ->get(route('students.index'))
         ->assertOk()
         ->assertSee('Student Management System')
-        ->assertSee($student->name)
-        ->assertSee($student->email)
-        ->assertSee('View')
-        ->assertSee('Edit')
-        ->assertSee('Delete');
+        ->assertSee('id="student-search"', false)
+        ->assertSee('id="student-table-body"', false)
+        ->assertSee('id="student-previous"', false)
+        ->assertSee('id="student-next"', false)
+        ->assertSee('id="student-page"', false)
+        ->assertSee('id="student-pagination"', false)
+        ->assertDontSee('Jane Smith');
 });
 
-test('the student list shows an empty state when there are no students', function () {
+test('the student data endpoint returns paginated students and supports search', function () {
     $user = User::factory()->create();
+    $matching = Student::create(studentData());
+    Student::create(studentData([
+        'name' => 'Other Person',
+        'email' => 'other@example.com',
+        'phone' => '07000 000000',
+    ]));
 
-    $this->actingAs($user)
-        ->get(route('students.index'))
+    $response = $this->actingAs($user)->getJson(route('students.data', [
+        'search' => 'Jane',
+        'page' => 1,
+    ]));
+
+    $response
         ->assertOk()
-        ->assertSee('No students registered yet');
+        ->assertJsonPath('current_page', 1)
+        ->assertJsonPath('last_page', 1)
+        ->assertJsonCount(1, 'students')
+        ->assertJsonPath('students.0.id', $matching->id)
+        ->assertJsonPath('students.0.name', 'Jane Smith')
+        ->assertJsonPath('students.0.email', 'jane@example.com');
 });
 
 test('the create student form loads', function () {
