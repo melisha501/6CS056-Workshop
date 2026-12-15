@@ -366,6 +366,12 @@
             filter: brightness(0.96);
         }
 
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            filter: none;
+        }
+
         .empty-state {
             padding: 52px 24px;
             text-align: center;
