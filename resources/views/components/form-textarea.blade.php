@@ -1,16 +1,37 @@
 @props(['label', 'name', 'rows' => 4])
 
+@php
+    $hasError = $errors->has($name);
+
+    $textareaClasses = 'w-full resize-y rounded-xl border bg-white px-3.5 py-2.5 text-sm leading-relaxed text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:ring-4';
+    $textareaClasses .= $hasError
+        ? ' border-rose-300 focus:border-rose-500 focus:ring-rose-500/10'
+        : ' border-slate-200 hover:border-slate-300 focus:border-brand-500 focus:ring-brand-500/10';
+
+    $ariaAttributes = $hasError
+        ? ['aria-invalid' => 'true', 'aria-describedby' => $name.'-error']
+        : [];
+@endphp
+
 <div class="flex flex-col gap-2">
     <label for="{{ $name }}" class="text-sm font-semibold text-slate-700">{{ $label }}</label>
 
     <textarea
-        id="{{ $name }}"
-        name="{{ $name }}"
         rows="{{ $rows }}"
-        {{ $attributes->merge(['class' => 'w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25' . ($errors->has($name) ? ' border-red-400 focus:border-red-500 focus:ring-red-500/25' : '')]) }}
+        {{ $attributes->merge(array_merge([
+            'id' => $name,
+            'name' => $name,
+            'class' => $textareaClasses,
+        ], $ariaAttributes)) }}
     >{{ $slot }}</textarea>
 
     @error($name)
-        <p class="text-sm text-red-600">{{ $message }}</p>
+        <p id="{{ $name }}-error" class="flex items-start gap-1.5 text-xs font-medium text-rose-600">
+            <svg class="mt-0.5 h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 8v5" />
+                <path d="M12 17h.01" />
+            </svg>
+            <span>{{ $message }}</span>
+        </p>
     @enderror
 </div>
