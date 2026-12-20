@@ -3,70 +3,66 @@
 @section('title', 'Edit Student')
 
 @section('content')
-    <div class="page-head">
+    <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-            <h1>Edit Student</h1>
-            <p class="muted">Update the information for {{ $student->name }}.</p>
+            <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Edit Student</h1>
+            <p class="mt-1 text-sm text-slate-500">Update the information for {{ $student->name }}.</p>
         </div>
     </div>
 
-    <div class="card">
+    <div class="mx-auto w-full max-w-4xl rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         @include('partials.errors')
 
         <form action="{{ route('students.update', $student) }}" method="POST">
             @csrf
             @method('PUT')
 
-            <div class="form-grid">
-                <div class="field @error('name') has-error @enderror">
-                    <label for="name">Full Name</label>
-                    <input type="text" id="name" name="name"
-                           value="{{ old('name', $student->name) }}" required autofocus>
-                    @error('name')
-                        <span class="hint">{{ $message }}</span>
-                    @enderror
-                </div>
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                <x-form-input
+                    label="Full Name"
+                    name="name"
+                    type="text"
+                    value="{{ old('name', $student->name) }}"
+                    required
+                    autofocus
+                />
 
-                <div class="field @error('email') has-error @enderror">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" name="email"
-                           value="{{ old('email', $student->email) }}" required>
-                    @error('email')
-                        <span class="hint">{{ $message }}</span>
-                    @enderror
-                </div>
+                <x-form-input
+                    label="Email Address"
+                    name="email"
+                    type="email"
+                    value="{{ old('email', $student->email) }}"
+                    required
+                />
 
-                <div class="field @error('phone') has-error @enderror">
-                    <label for="phone">Phone Number</label>
-                    <input type="text" id="phone" name="phone"
-                           value="{{ old('phone', $student->phone) }}" required>
-                    @error('phone')
-                        <span class="hint">{{ $message }}</span>
-                    @enderror
-                </div>
+                <x-form-input
+                    label="Phone Number"
+                    name="phone"
+                    type="text"
+                    value="{{ old('phone', $student->phone) }}"
+                    required
+                />
 
-                <div class="field @error('date_of_birth') has-error @enderror">
-                    <label for="date_of_birth">Date of Birth</label>
-                    <input type="date" id="date_of_birth" name="date_of_birth"
-                           value="{{ old('date_of_birth', $student->date_of_birth?->format('Y-m-d')) }}"
-                           max="{{ date('Y-m-d') }}">
-                    @error('date_of_birth')
-                        <span class="hint">{{ $message }}</span>
-                    @enderror
-                </div>
+                <x-form-input
+                    label="Date of Birth"
+                    name="date_of_birth"
+                    type="date"
+                    value="{{ old('date_of_birth', $student->date_of_birth?->format('Y-m-d')) }}"
+                    max="{{ date('Y-m-d') }}"
+                />
 
-                <div class="field field-full @error('address') has-error @enderror">
-                    <label for="address">Address</label>
-                    <textarea id="address" name="address">{{ old('address', $student->address) }}</textarea>
-                    @error('address')
-                        <span class="hint">{{ $message }}</span>
-                    @enderror
+                <div class="md:col-span-2">
+                    <x-form-textarea label="Address" name="address">{{ old('address', $student->address) }}</x-form-textarea>
                 </div>
             </div>
 
-            <div class="form-actions">
-                <button type="submit" class="btn btn-primary">Update Student</button>
-                <a href="{{ route('students.show', $student) }}" class="btn btn-secondary">Cancel</a>
+            <div class="mt-6 flex flex-col gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500/40 disabled:cursor-not-allowed disabled:opacity-55">
+                    Update Student
+                </button>
+                <a href="{{ route('students.show', $student) }}" class="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-400/40">
+                    Cancel
+                </a>
             </div>
         </form>
     </div>
